@@ -14,38 +14,54 @@ def read_data(filename):
         list: le contenu du fichier (1 list par ligne)
     """
     l = []
+    # ouvrir le fichier en lecture
+    with open(filename, mode='r', encoding='utf8') as f:
+        # on parcourt f ligne par ligne
+        for ligne in f:
+            #Découper les lignes avec split(';') pour séparer les éléments.
+            t=ligne.split(";")
+            # liste de str devient int
+            list_int = []
+            for i in t:
+                list_int.append(int(i))
+            l.append(list_int)
     return l
 
 def get_list_k(data, k):
-    l = []
-    return l
+    return data[k]
 
 def get_first(l):
-    return None
+    #retourne le premier element de la liste
+    return l[0]
 
 def get_last(l):
-    return None
+    #retourne le dernier element de la liste
+    return l[-1]
 
 def get_max(l):
-    return None
+    #retourne le maximum de la liste
+    return max(l)
 
 def get_min(l):
-    return None
+    #retourne le minimum de la liste
+    return min(l)
 
 def get_sum(l):
-    return None
+    #retourne la somme des éléments de la liste
+    return sum(l)
 
 
 #### Fonction principale
 
 
 def main():
-    pass
-    # data = read_data(FILENAME)
-    # for i, l in enumerate(data):
-    #     print(i, l)
-    # k = 37
-    # print(k, get_list_k(data, 37))
+    "permet d'afficher le programme"
+
+    data = read_data(FILENAME)
+    for i, l in enumerate(data):
+        print(i, l)
+    k = 37
+    print(k, get_list_k(data, k))
 
 
 if __name__ == "__main__":
